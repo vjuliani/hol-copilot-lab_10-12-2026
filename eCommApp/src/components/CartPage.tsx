@@ -4,6 +4,18 @@ import Footer from './Footer';
 import { CartContext, CartItem } from '../context/CartContext';
 import CheckoutModal from './CheckoutModal';
 
+const CartItemImage = ({ item }: { item: CartItem }) => {
+    if (!item.image) {
+        return (
+            <div className="cart-item-image-placeholder" role="img" aria-label={`${item.name} image unavailable`}>
+                Image unavailable
+            </div>
+        );
+    }
+
+    return <img src={`products/productImages/${item.image}`} alt={item.name} className="cart-item-image" />;
+};
+
 const CartPage = () => {
     const [isCheckingOut, setIsCheckingOut] = useState(false);
     const [orderProcessed, setOrderProcessed] = useState(false);
@@ -37,7 +49,7 @@ const CartPage = () => {
                         <div className="cart-items-grid">
                             {processedItems.map(item => (
                                 <div key={item.id} className="cart-item-card">
-                                    <img src={`products/productImages/${item.image}`} alt={item.name} className="cart-item-image" />
+                                    <CartItemImage item={item} />
                                     <div className="cart-item-info">
                                         <h3>{item.name}</h3>
                                         <p>Price: ${item.price.toFixed(2)}</p>
@@ -66,7 +78,7 @@ const CartPage = () => {
                             <div className="cart-items-grid">
                                 {cartItems.map(item => (
                                     <div key={item.id} className="cart-item-card">
-                                        <img src={`products/productImages/${item.image}`} alt={item.name} className="cart-item-image" />
+                                        <CartItemImage item={item} />
                                         <div className="cart-item-info">
                                             <h3>{item.name}</h3>
                                             <p>Price: ${item.price.toFixed(2)}</p>

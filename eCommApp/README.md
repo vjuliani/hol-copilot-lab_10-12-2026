@@ -1,30 +1,40 @@
 # The Daily Harvest
 
-A modern TypeScript-based shopping website built with React and Vite.
+The Daily Harvest is a small, frontend-only e-commerce demo built with React, TypeScript, and Vite. It lets users browse a sample product catalog, add in-stock products to a cart, submit product reviews, and complete a simulated checkout.
+
+## Features
+
+- **Product catalog** — Loads sample product data from JSON files and displays product details, images, prices, and stock availability.
+- **Shopping cart** — Adds in-stock products and increases the quantity when the same product is added again.
+- **Product reviews** — Displays existing reviews and lets users submit new ones during the current session.
+- **Simulated checkout** — Shows a confirmation step, then displays the items in the completed order and clears the cart.
+- **Admin demo pages** — Includes an admin login and a basic promotion control.
+
+## Demo limitations
+
+This project has no backend or database. Cart contents, submitted reviews, and promotion settings are held in browser memory and are lost when the page is reloaded. Checkout does not process a real payment or create a persistent order.
+
+The admin login uses hard-coded demo credentials (`admin` / `admin`), and the promotion setting is not applied to product prices. These features are for demonstration only and are not suitable for production use.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (version 18 or higher)
-- npm or yarn
+- Node.js 20 or later
+- npm (included with Node.js)
+- A modern web browser
 
-### Installation
+Node.js 20+ is recommended for the full development and test workflow. The test environment uses `jsdom`, which requires Node.js 20 or later.
 
-1. Navigate to the eCommApp directory:
-   ```bash
-   cd eCommApp
-   ```
+### Set up and run locally
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+From the repository root:
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+```bash
+cd eCommApp
+npm ci
+npm run dev
+```
 
 4. Open your browser and visit `http://localhost:3000`
 
